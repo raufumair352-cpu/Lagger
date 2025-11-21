@@ -1,0 +1,171 @@
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+-- MAIN GUI
+local gui = Instance.new("ScreenGui")
+gui.Parent = game:GetService("CoreGui")
+gui.ResetOnSpawn = false
+
+--========================--
+--      LOADING BOX       --
+--========================--
+local loadingFrame = Instance.new("Frame")
+loadingFrame.Parent = gui
+loadingFrame.Size = UDim2.new(0, 220, 0, 90)
+loadingFrame.Position = UDim2.new(0.5, -110, 0.5, -45)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+loadingFrame.BorderSizePixel = 0
+Instance.new("UICorner", loadingFrame).CornerRadius = UDim.new(0, 12)
+
+local loadingText = Instance.new("TextLabel")
+loadingText.Parent = loadingFrame
+loadingText.Size = UDim2.new(1, 0, 1, 0)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "Loading Rakuza Script..."
+loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadingText.Font = Enum.Font.GothamBold
+loadingText.TextScaled = true
+loadingText.TextXAlignment = Enum.TextXAlignment.Center
+loadingText.TextYAlignment = Enum.TextYAlignment.Center
+
+-- Loading animation
+task.wait(1.5)
+TweenService:Create(loadingFrame, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+TweenService:Create(loadingText, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+task.wait(0.5)
+loadingFrame:Destroy()
+
+--========================--
+--      MAIN UI FRAME     --
+--========================--
+local frame = Instance.new("Frame")
+frame.Parent = gui
+frame.Size = UDim2.new(0, 300, 0, 220)
+frame.Position = UDim2.new(0.5, -150, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0,12)
+
+-- GOLD GLOW BORDER
+local glow = Instance.new("UIStroke")
+glow.Parent = frame
+glow.Color = Color3.fromRGB(255, 215, 0)
+glow.Thickness = 4
+glow.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+local gradient = Instance.new("UIGradient")
+gradient.Parent = glow
+gradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 215, 0)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 215, 0))
+})
+gradient.Rotation = 45
+
+-- Top Bar
+local topbar = Instance.new("Frame")
+topbar.Parent = frame
+topbar.Size = UDim2.new(1, 0, 0, 35)
+topbar.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+topbar.BorderSizePixel = 0
+Instance.new("UICorner", topbar).CornerRadius = UDim.new(0,12)
+
+local title = Instance.new("TextLabel")
+title.Parent = topbar
+title.Size = UDim2.new(1, 0, 1, 0)
+title.BackgroundTransparency = 1
+title.Text = "Rakuza Script"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+
+--========================--
+--      AURA STATUS       --
+--========================--
+local auraStatus = Instance.new("TextLabel")
+auraStatus.Parent = frame
+auraStatus.Size = UDim2.new(1, -20, 0, 25)
+auraStatus.Position = UDim2.new(0, 10, 0, 70)
+auraStatus.BackgroundTransparency = 1
+auraStatus.Text = "NEED ALL AURA TO ACTIVATE"
+auraStatus.TextColor3 = Color3.fromRGB(255, 215, 0)
+auraStatus.Font = Enum.Font.GothamBold
+auraStatus.TextScaled = true
+auraStatus.TextXAlignment = Enum.TextXAlignment.Center
+auraStatus.TextYAlignment = Enum.TextYAlignment.Center
+
+--========================--
+--        BUTTONS         --
+--========================--
+local getAuraBtn = Instance.new("TextButton")
+getAuraBtn.Parent = frame
+getAuraBtn.Size = UDim2.new(0.45, 0, 0, 35)
+getAuraBtn.Position = UDim2.new(0.03, 0, 0, 120)
+getAuraBtn.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+getAuraBtn.TextColor3 = Color3.fromRGB(0,0,0)
+getAuraBtn.Text = "Get Aura"
+getAuraBtn.Font = Enum.Font.GothamBold
+getAuraBtn.TextScaled = true
+Instance.new("UICorner", getAuraBtn).CornerRadius = UDim.new(0,8)
+
+local enterBtn = Instance.new("TextButton")
+enterBtn.Parent = frame
+enterBtn.Size = UDim2.new(0.45, 0, 0, 35)
+enterBtn.Position = UDim2.new(0.52, 0, 0, 120)
+enterBtn.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+enterBtn.TextColor3 = Color3.fromRGB(0,0,0)
+enterBtn.Text = "Enter"
+enterBtn.Font = Enum.Font.GothamBold
+enterBtn.TextScaled = true
+Instance.new("UICorner", enterBtn).CornerRadius = UDim.new(0,8)
+
+-- Copied Label
+local copiedLabel = Instance.new("TextLabel")
+copiedLabel.Parent = frame
+copiedLabel.Size = UDim2.new(1, 0, 0, 25)
+copiedLabel.Position = UDim2.new(0, 0, 0, 165)
+copiedLabel.BackgroundTransparency = 1
+copiedLabel.Text = ""
+copiedLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+copiedLabel.Font = Enum.Font.GothamBold
+copiedLabel.TextScaled = true
+
+-- BUTTON ACTIONS
+getAuraBtn.MouseButton1Click:Connect(function()
+    setclipboard("https://discord.gg/tR7zwu8wPK")
+    copiedLabel.Text = "Copied!"
+    task.delay(2, function()
+        copiedLabel.Text = ""
+    end)
+end)
+
+enterBtn.MouseButton1Click:Connect(function()
+    print("Enter clicked!")
+end)
+
+--========================--
+--      DRAGGING LOGIC    --
+--========================--
+local dragging = false
+local dragStart, startPos
+
+topbar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = frame.Position
+    end
+end)
+
+topbar.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+        frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
